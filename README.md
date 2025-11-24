@@ -1,14 +1,13 @@
 Kafka Click Counter - Application de Comptage en Temps Réel
 
-📋 Description du Projet
+# Description du Projet
 
 Ce projet est une application complète de comptage de clics en temps réel développée dans le cadre du cours de Big Data Processing. Il démontre l'utilisation de Apache Kafka, Kafka Streams, et Spring Boot dans une architecture microservices.
 
 L'application permet aux utilisateurs de cliquer sur un bouton via une interface web, et chaque clic est traité en temps réel par Kafka Streams pour calculer des statistiques (nombre total de clics, clics par utilisateur).
 
 
-
-🎯 Objectifs Pédagogiques
+# Objectifs Pédagogiques
 
 Ce projet m'a permis d'apprendre et de mettre en pratique :
 
@@ -28,9 +27,7 @@ Ce projet m'a permis d'apprendre et de mettre en pratique :
 
 
 
-
-
-🏗️ Architecture du Système
+# Architecture du Système
 
 Le système est composé de 3 microservices qui communiquent via 2 topics Kafka :
 
@@ -604,8 +601,6 @@ toStream() : Conversion KTable → KStream
 
 4\. Topics et Partitions
 
-
-
 2 topics : clicks et click-counts
 
 3 partitions par topic (parallélisme)
@@ -613,7 +608,32 @@ toStream() : Conversion KTable → KStream
 Replication factor = 1 (développement)
 
 
+# Realisation 
+### Interface Web de Click Producer
+![Interface Web](screenshots/web.png)
+*Interface utilisateur permettant d'envoyer des clics à Kafka*
 
+### Réponse de l'API REST
+
+![API Response](screenshots/count.png)
+
+*Endpoint GET /clicks/count retournant le total de clics*
+
+### Topics Kafka et code
+
+![click-consumer-api.png](screenshots/click-consumer-api.png)
+![click-consumer-api.png](screenshots/click-consumer-api.png)
+![click-stream-processor.png](screenshots/click-stream-processor.png)
+![kafka-infrastructure.png](screenshots/kafka-infrastructure.png)
+
+
+*Liste des topics Kafka créés (clicks et click-counts)*
+
+### Architecture en action
+
+![Architecture](screenshots/architecture.png)
+
+*Les 3 microservices en cours d'exécution*
 
 
 🎓 Ce que j'ai Appris
